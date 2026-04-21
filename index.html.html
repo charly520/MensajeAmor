@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Carta */
+.carta {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Sobre */
+.sobre {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    border-radius: 10px;
+}
+
+/* Tapa */
+.tapa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff758c;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+/* Carta interior */
+.contenido {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: white;
+    top: 5%;
+    left: 5%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 16px;
+    color: #ff4d6d;
+    transform: translateY(100%);
+    transition: transform 1s;
+}
+
+/* Estado abierto */
+.abierta .tapa {
+    transform: rotateX(180deg);
+}
+
+.abierta .contenido {
+    transform: translateY(0);
+}
+
+/* Corazones */
+.corazon {
+    position: absolute;
+    bottom: -20px;
+    font-size: 18px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="carta" onclick="abrirCarta(this)">
+    <div class="sobre"></div>
+    <div class="tapa"></div>
+    <div class="contenido">
+        Te quiero mucho mi amor, eres el amor de mi vida mi Malenchita pechocha 💖✨
+    </div>
+</div>
+
+<script>
+function abrirCarta(elemento) {
+    elemento.classList.toggle("abierta");
+}
+
+// corazones flotantes
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 6000);
+}
+
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
